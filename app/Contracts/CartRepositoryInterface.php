@@ -18,4 +18,6 @@ interface CartRepositoryInterface
     public function updateItemQuantity(CartItem $item, int $quantity): CartItem;
 
     public function removeItem(CartItem $item): void;
+
+    public function markCheckedOut(Cart $cart): void;
 }

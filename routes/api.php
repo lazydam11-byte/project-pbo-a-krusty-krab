@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\MenuController;
@@ -22,5 +24,10 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/cart/items', [CartController::class, 'addItem']);
         Route::patch('/cart/items/{itemId}', [CartController::class, 'updateItem'])->whereNumber('itemId');
         Route::delete('/cart/items/{itemId}', [CartController::class, 'removeItem'])->whereNumber('itemId');
+        Route::post('/orders', [OrderController::class, 'checkout']);
+        Route::get('/orders', [OrderController::class, 'index']);
+        Route::get('/orders/{id}', [OrderController::class, 'show'])->whereNumber('id');
+        Route::patch('/orders/{id}/cancel', [OrderController::class, 'cancel'])->whereNumber('id');
+        Route::post('/orders/{id}/payment', [PaymentController::class, 'pay'])->whereNumber('id');
     });
 });
