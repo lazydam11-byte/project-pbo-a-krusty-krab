@@ -19,7 +19,7 @@ interface OrderRepositoryInterface
 
     public function allByStatus(?OrderStatus $status = null): Collection;
 
-    public function updateStatus(Order $order, OrderStatus $status): Order;
+    public function updateStatus(Order $order, OrderStatus $status, array $extra = []): Order;
 
     public function savePayment(Order $order, Payment $payment): Payment;
 }

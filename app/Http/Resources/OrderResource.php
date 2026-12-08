@@ -15,6 +15,11 @@ class OrderResource extends JsonResource
             'status' => $this->status->value,
             'status_label' => $this->status->label(),
             'total' => (float) $this->total,
+            'customer' => $this->whenLoaded('customer', fn() => [
+                'id' => $this->customer->id,
+                'name' => $this->customer->name,
+            ]),
+            'cashier' => $this->whenLoaded('cashier', fn() => $this->cashier?->name),
             'items' => $this->items->map(fn($item) => [
                 'menu_id' => $item->menu_id,
                 'menu_name' => $item->menu_name,
@@ -24,6 +29,7 @@ class OrderResource extends JsonResource
                 'line_total' => round((float) $item->unit_price * $item->quantity, 2),
             ])->values(),
             'payment' => $this->payment ? new PaymentResource($this->payment) : null,
+            'confirmed_at' => $this->confirmed_at?->toDateTimeString(),
             'created_at' => $this->created_at?->toDateTimeString(),
         ];
     }

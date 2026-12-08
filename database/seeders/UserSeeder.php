@@ -13,7 +13,9 @@ class UserSeeder extends Seeder
         $users = [
             ['Adam', 'manager@krustykrab.com', UserRole::MANAGER],
             ['Kevin', 'cashier@krustykrab.com', UserRole::CASHIER],
+            ['Arunika', 'cashier1@krustykrab.com', UserRole::CASHIER],
             ['Dita', 'customer@krustykrab.com', UserRole::CUSTOMER],
+            ['Sandikala', 'customer1@krustykrab.com', UserRole::CUSTOMER],
         ];
 
         foreach ($users as [$name, $email, $role]) {

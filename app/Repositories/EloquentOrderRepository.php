@@ -25,8 +25,11 @@ class EloquentOrderRepository extends BaseRepository implements OrderRepositoryI
 
     public function find(int $id): Order
     {
-        return $this->model->newQuery()->with('items', 'payment')->findOrFail($id);
+        return $this->model->newQuery()
+            ->with('items', 'payment', 'customer', 'cashier')
+            ->findOrFail($id);
     }
+
 
     public function findForCustomer(int $orderId, int $userId): Order
     {
@@ -48,17 +51,17 @@ class EloquentOrderRepository extends BaseRepository implements OrderRepositoryI
     public function allByStatus(?OrderStatus $status = null): Collection
     {
         return $this->model->newQuery()
-            ->with('items', 'payment')
+            ->with('items', 'payment', 'customer', 'cashier')
             ->when($status, fn($query) => $query->where('status', $status->value))
             ->latest()
             ->get();
     }
 
-    public function updateStatus(Order $order, OrderStatus $status): Order
+    public function updateStatus(Order $order, OrderStatus $status, array $extra = []): Order
     {
-        $order->update(['status' => $status]);
+        $order->update(array_merge(['status' => $status], $extra));
 
-        return $order->load('items', 'payment');
+        return $order->load('items', 'payment', 'customer', 'cashier');
     }
 
     public function savePayment(Order $order, Payment $payment): Payment

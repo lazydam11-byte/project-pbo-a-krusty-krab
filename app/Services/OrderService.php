@@ -22,7 +22,8 @@ class OrderService
         private readonly OrderRepositoryInterface $orders,
         private readonly CartRepositoryInterface $carts,
         private readonly StockService $stock,
-        private readonly PriceCalculator $calculator
+        private readonly PriceCalculator $calculator,
+        private readonly ReceiptService $receipts
     ) {}
 
     public function checkout(int $userId): Order
@@ -85,6 +86,50 @@ class OrderService
 
             return $this->orders->updateStatus($order, OrderStatus::CANCELLED);
         });
+    }
+
+    public function listByStatus(?OrderStatus $status = null): Collection
+    {
+        return $this->orders->allByStatus($status);
+    }
+
+    public function find(int $orderId): Order
+    {
+        return $this->orders->find($orderId);
+    }
+
+    public function confirm(int $orderId, int $cashierId): Order
+    {
+        $order = $this->orders->find($orderId);
+
+        $this->guardTransition($order, OrderStatus::CONFIRMED);
+
+        return DB::transaction(function () use ($order, $cashierId) {
+            $confirmed = $this->orders->updateStatus($order, OrderStatus::CONFIRMED, [
+                'confirmed_by' => $cashierId,
+                'confirmed_at' => now(),
+            ]);
+
+            $this->receipts->issue($confirmed);
+
+            return $confirmed;
+        });
+    }
+
+    public function complete(int $orderId): Order
+    {
+        $order = $this->orders->find($orderId);
+
+        $this->guardTransition($order, OrderStatus::COMPLETED);
+
+        return $this->orders->updateStatus($order, OrderStatus::COMPLETED);
+    }
+
+    private function guardTransition(Order $order, OrderStatus $target): void
+    {
+        if (! $order->status->canTransitionTo($target)) {
+            throw new InvalidOrderTransitionException($order->status, $target);
+        }
     }
 
     private function buildOrderItems(Cart $cart): array

@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\CashierOrderController;
+use App\Http\Controllers\CashierReceiptController;
+use App\Http\Controllers\ReceiptController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\AuthController;
@@ -18,6 +21,7 @@ Route::get('/menus/{id}', [MenuController::class, 'show'])->whereNumber('id');
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
 
+
     // Khusus pelanggan
     Route::middleware('role:customer')->group(function () {
         Route::get('/cart', [CartController::class, 'show']);
@@ -29,5 +33,18 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/orders/{id}', [OrderController::class, 'show'])->whereNumber('id');
         Route::patch('/orders/{id}/cancel', [OrderController::class, 'cancel'])->whereNumber('id');
         Route::post('/orders/{id}/payment', [PaymentController::class, 'pay'])->whereNumber('id');
+        Route::get('/receipts', [ReceiptController::class, 'indexMine']);
+        Route::get('/orders/{id}/receipt', [ReceiptController::class, 'showMine'])->whereNumber('id');
+    });
+
+
+    //Cashier
+    Route::middleware('role:cashier')->prefix('cashier')->group(function () {
+        Route::get('/orders', [CashierOrderController::class, 'index']);
+        Route::get('/orders/{id}', [CashierOrderController::class, 'show'])->whereNumber('id');
+        Route::post('/orders/{id}/confirm', [CashierOrderController::class, 'confirm'])->whereNumber('id');
+        Route::post('/orders/{id}/complete', [CashierOrderController::class, 'complete'])->whereNumber('id');
+        Route::get('/receipts', [CashierReceiptController::class, 'index']);
+        Route::get('/receipts/{id}', [CashierReceiptController::class, 'show'])->whereNumber('id');
     });
 });

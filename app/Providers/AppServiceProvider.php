@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Contracts\ReceiptRepositoryInterface;
+use App\Repositories\EloquentReceiptRepository;
 use App\Contracts\CartRepositoryInterface;
 use App\Contracts\MenuRepositoryInterface;
 use App\Contracts\OrderRepositoryInterface;
@@ -23,6 +25,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(CartRepositoryInterface::class, EloquentCartRepository::class);
         $this->app->bind(OrderRepositoryInterface::class, EloquentOrderRepository::class);
         $this->app->bind(StockMovementRepositoryInterface::class, EloquentStockMovementRepository::class);
+        $this->app->bind(ReceiptRepositoryInterface::class, EloquentReceiptRepository::class);
 
         $this->app->singleton(PaymentStrategyResolver::class, fn($app) => new PaymentStrategyResolver([
             $app->make(QrisPayment::class),
