@@ -21,7 +21,7 @@ class OrderService
     public function __construct(
         private readonly OrderRepositoryInterface $orders,
         private readonly CartRepositoryInterface $carts,
-        private readonly StockService $stock,
+        private readonly StockServices $stock,
         private readonly PriceCalculator $calculator,
         private readonly ReceiptService $receipts
     ) {}

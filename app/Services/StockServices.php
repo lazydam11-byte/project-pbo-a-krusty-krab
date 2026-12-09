@@ -10,13 +10,12 @@ use App\Models\Menu;
 use Illuminate\Database\Eloquent\Collection;
 use InvalidArgumentException;
 
-class StockService
+class StockServices
 {
     public function __construct(
         private readonly MenuRepositoryInterface $menus,
         private readonly StockMovementRepositoryInterface $movements
-    ) {
-    }
+    ) {}
 
     public function deduct(Menu $menu, int $quantity, int $userId, ?string $note = null): void
     {

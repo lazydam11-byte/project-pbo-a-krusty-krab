@@ -6,7 +6,7 @@ use App\Enums\StockMovementType;
 use App\Http\Resources\ManagerMenuResource;
 use App\Http\Resources\StockMovementResource;
 use App\Services\MenuService;
-use App\Services\StockService;
+use App\Services\StockServices;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Validation\Rule;
@@ -15,9 +15,8 @@ class ManagerStockController extends Controller
 {
     public function __construct(
         private readonly MenuService $menuService,
-        private readonly StockService $stockService
-    ) {
-    }
+        private readonly StockServices $StockServices
+    ) {}
 
     public function index(): AnonymousResourceCollection
     {
@@ -30,7 +29,7 @@ class ManagerStockController extends Controller
             'menu_id' => ['nullable', 'integer', 'exists:menus,id'],
         ]);
 
-        return StockMovementResource::collection($this->stockService->history($data['menu_id'] ?? null));
+        return StockMovementResource::collection($this->StockServices->history($data['menu_id'] ?? null));
     }
 
     public function adjust(Request $request, int $id): ManagerMenuResource
@@ -44,7 +43,7 @@ class ManagerStockController extends Controller
             'note' => ['nullable', 'string', 'max:255'],
         ]);
 
-        $menu = $this->stockService->adjust(
+        $menu = $this->StockServices->adjust(
             $id,
             StockMovementType::from($data['type']),
             $data['quantity'],

@@ -29,15 +29,16 @@ class MenuSeeder extends Seeder
 
         // Menu: [nama, deskripsi, harga, kategori, pakai bahan]
         $menus = [
-            ['Krabby Patty', 'Burger Kesukaan Kevin.', 25000, MenuCategory::BURGER, true],
-            ['Double Krabby Patty', 'Sama aja, tapi isi 2.', 38000, MenuCategory::BURGER, true],
-            ['Triple Krabby Patty', 'Benar, sama aja, tapi isi 3.', 50000, MenuCategory::BURGER, true],
-            ['Kelp Fries', 'When yh chat gua dibalas.', 15000, MenuCategory::SIDEDISH, false],
-            ['Coral Bits', 'When yh punya someone to nugas.', 18000, MenuCategory::SIDEDISH, false],
-            ['Kelp Rings', 'VGA lu RTX berapa bg?', 17000, MenuCategory::SIDEDISH, false],
-            ['Kelp Shake', 'Bokobokobo', 18000, MenuCategory::BEVERAGE, false],
-            ['Sea Foam Soda', 'Untitled', 12000, MenuCategory::BEVERAGE, false],
-            ['Es Teh Anget', 'Untitled', 5000, MenuCategory::BEVERAGE, false],
+            ['Krabby Patty', 'Burger legendaris Krusty Krab dengan resep rahasia.', 25000, MenuCategory::BURGER, true],
+            ['Double Krabby Patty', 'Krabby Patty dengan dua lapis patty.', 38000, MenuCategory::BURGER, true],
+            ['Triple Krabby Patty', 'Tiga lapis patty untuk perut Bikini Bottom.', 50000, MenuCategory::BURGER, true],
+            ['Kelp Fries', 'Kentang goreng rumput laut renyah.', 15000, MenuCategory::SIDEDISH, false],
+            ['Coral Bits', 'Camilan karang gurih.', 18000, MenuCategory::SIDEDISH, false],
+            ['Kelp Rings', 'Onion ring versi rumput laut.', 17000, MenuCategory::SIDEDISH, false],
+            ['Cheese Slice', 'Tambahan keju untuk burger.', 5000, MenuCategory::SIDEDISH, false],
+            ['Kelp Shake', 'Milkshake rumput laut segar.', 18000, MenuCategory::BEVERAGE, false],
+            ['Sea Foam Soda', 'Soda berbusa khas laut.', 12000, MenuCategory::BEVERAGE, false],
+            ['Bikini Bottom Iced Tea', 'Teh dingin menyegarkan.', 10000, MenuCategory::BEVERAGE, false],
         ];
 
         foreach ($menus as [$name, $description, $price, $category, $withIngredients]) {
