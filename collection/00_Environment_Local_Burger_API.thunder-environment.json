@@ -1,0 +1,72 @@
+{
+  "client": "Thunder Client",
+  "environmentName": "Local - Burger API",
+  "dateExported": "2026-12-09T20:00:00.000Z",
+  "version": "1.0",
+  "variables": [
+    {
+      "name": "baseUrl",
+      "value": "http://localhost:8000/api"
+    },
+    {
+      "name": "password",
+      "value": "password123"
+    },
+    {
+      "name": "customerEmail",
+      "value": "customer@krustykrab.com"
+    },
+    {
+      "name": "cashierEmail",
+      "value": "cashier@krustykrab.com"
+    },
+    {
+      "name": "managerEmail",
+      "value": "manager@krustykrab.com"
+    },
+    {
+      "name": "registerEmail",
+      "value": "tester.baru@krustykrab.com"
+    },
+    {
+      "name": "customerToken",
+      "value": ""
+    },
+    {
+      "name": "cashierToken",
+      "value": ""
+    },
+    {
+      "name": "managerToken",
+      "value": ""
+    },
+    {
+      "name": "registerToken",
+      "value": ""
+    },
+    {
+      "name": "cartItemId",
+      "value": ""
+    },
+    {
+      "name": "removeItemId",
+      "value": ""
+    },
+    {
+      "name": "orderId",
+      "value": ""
+    },
+    {
+      "name": "cancelOrderId",
+      "value": ""
+    },
+    {
+      "name": "receiptId",
+      "value": ""
+    },
+    {
+      "name": "newMenuId",
+      "value": ""
+    }
+  ]
+}

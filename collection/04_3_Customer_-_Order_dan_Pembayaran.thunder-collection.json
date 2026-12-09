@@ -1,0 +1,412 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Burger API - 3. Customer - Order & Pembayaran",
+  "collectionId": "col_burger_04",
+  "dateExported": "2026-12-09T20:00:00.000Z",
+  "version": "1.2",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "req_019",
+      "colId": "col_burger_04",
+      "containerId": "",
+      "name": "Checkout Order A",
+      "url": "{{baseUrl}}/orders",
+      "method": "POST",
+      "sortNum": 190000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.data.id",
+          "action": "setto",
+          "value": "{{orderId}}"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.status",
+          "action": "equal",
+          "value": "pending"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    },
+    {
+      "_id": "req_020",
+      "colId": "col_burger_04",
+      "containerId": "",
+      "name": "Checkout Keranjang Kosong (422)",
+      "url": "{{baseUrl}}/orders",
+      "method": "POST",
+      "sortNum": 200000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "422"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    },
+    {
+      "_id": "req_021",
+      "colId": "col_burger_04",
+      "containerId": "",
+      "name": "Riwayat Order Saya",
+      "url": "{{baseUrl}}/orders",
+      "method": "GET",
+      "sortNum": 210000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    },
+    {
+      "_id": "req_022",
+      "colId": "col_burger_04",
+      "containerId": "",
+      "name": "Detail Order A",
+      "url": "{{baseUrl}}/orders/{{orderId}}",
+      "method": "GET",
+      "sortNum": 220000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.status",
+          "action": "equal",
+          "value": "pending"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    },
+    {
+      "_id": "req_023",
+      "colId": "col_burger_04",
+      "containerId": "",
+      "name": "Bayar Transfer Tanpa Provider (422)",
+      "url": "{{baseUrl}}/orders/{{orderId}}/payment",
+      "method": "POST",
+      "sortNum": 230000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "422"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"method\": \"transfer\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    },
+    {
+      "_id": "req_024",
+      "colId": "col_burger_04",
+      "containerId": "",
+      "name": "Bayar Order A (QRIS)",
+      "url": "{{baseUrl}}/orders/{{orderId}}/payment",
+      "method": "POST",
+      "sortNum": 240000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.status",
+          "action": "equal",
+          "value": "paid"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"method\": \"qris\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    },
+    {
+      "_id": "req_025",
+      "colId": "col_burger_04",
+      "containerId": "",
+      "name": "Bayar Ulang Order A (409)",
+      "url": "{{baseUrl}}/orders/{{orderId}}/payment",
+      "method": "POST",
+      "sortNum": 250000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "409"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"method\": \"qris\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    },
+    {
+      "_id": "req_026",
+      "colId": "col_burger_04",
+      "containerId": "",
+      "name": "Tambah Iced Tea untuk Order B",
+      "url": "{{baseUrl}}/cart/items",
+      "method": "POST",
+      "sortNum": 260000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"menu_id\": 10,\n  \"quantity\": 1\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    },
+    {
+      "_id": "req_027",
+      "colId": "col_burger_04",
+      "containerId": "",
+      "name": "Checkout Order B",
+      "url": "{{baseUrl}}/orders",
+      "method": "POST",
+      "sortNum": 270000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.data.id",
+          "action": "setto",
+          "value": "{{cancelOrderId}}"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    },
+    {
+      "_id": "req_028",
+      "colId": "col_burger_04",
+      "containerId": "",
+      "name": "Batalkan Order B",
+      "url": "{{baseUrl}}/orders/{{cancelOrderId}}/cancel",
+      "method": "PATCH",
+      "sortNum": 280000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.status",
+          "action": "equal",
+          "value": "cancelled"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    },
+    {
+      "_id": "req_029",
+      "colId": "col_burger_04",
+      "containerId": "",
+      "name": "Batalkan Order A yang Sudah Dibayar (409)",
+      "url": "{{baseUrl}}/orders/{{orderId}}/cancel",
+      "method": "PATCH",
+      "sortNum": 290000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "409"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    }
+  ]
+}

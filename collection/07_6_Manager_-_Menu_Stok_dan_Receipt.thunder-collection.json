@@ -1,0 +1,403 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Burger API - 6. Manager - Menu, Stok & Receipt",
+  "collectionId": "col_burger_07",
+  "dateExported": "2026-12-09T20:00:00.000Z",
+  "version": "1.2",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "req_040",
+      "colId": "col_burger_07",
+      "containerId": "",
+      "name": "Lihat Stok Semua Menu",
+      "url": "{{baseUrl}}/manager/stock",
+      "method": "GET",
+      "sortNum": 400000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{managerToken}}"
+      }
+    },
+    {
+      "_id": "req_041",
+      "colId": "col_burger_07",
+      "containerId": "",
+      "name": "Riwayat Pergerakan Stok",
+      "url": "{{baseUrl}}/manager/stock-movements",
+      "method": "GET",
+      "sortNum": 410000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{managerToken}}"
+      }
+    },
+    {
+      "_id": "req_042",
+      "colId": "col_burger_07",
+      "containerId": "",
+      "name": "Riwayat Stok Menu 1",
+      "url": "{{baseUrl}}/manager/stock-movements?menu_id=1",
+      "method": "GET",
+      "sortNum": 420000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{managerToken}}"
+      }
+    },
+    {
+      "_id": "req_043",
+      "colId": "col_burger_07",
+      "containerId": "",
+      "name": "Tambah Menu Baru",
+      "url": "{{baseUrl}}/manager/menus",
+      "method": "POST",
+      "sortNum": 430000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.data.id",
+          "action": "setto",
+          "value": "{{newMenuId}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Spicy Krabby Patty\",\n  \"description\": \"Krabby Patty versi pedas.\",\n  \"price\": 30000,\n  \"category\": \"burger\",\n  \"stock\": 20,\n  \"is_available\": true,\n  \"ingredients\": [\n    {\n      \"id\": 1,\n      \"is_removable\": false\n    },\n    {\n      \"id\": 2,\n      \"is_removable\": false\n    },\n    {\n      \"id\": 3,\n      \"is_removable\": true\n    }\n  ]\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{managerToken}}"
+      }
+    },
+    {
+      "_id": "req_044",
+      "colId": "col_burger_07",
+      "containerId": "",
+      "name": "Ubah Menu Baru",
+      "url": "{{baseUrl}}/manager/menus/{{newMenuId}}",
+      "method": "PUT",
+      "sortNum": 440000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"price\": 32000,\n  \"description\": \"Krabby Patty pedas, harga baru.\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{managerToken}}"
+      }
+    },
+    {
+      "_id": "req_045",
+      "colId": "col_burger_07",
+      "containerId": "",
+      "name": "Restock Menu Baru (+25)",
+      "url": "{{baseUrl}}/manager/menus/{{newMenuId}}/stock",
+      "method": "POST",
+      "sortNum": 450000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.stock",
+          "action": "equal",
+          "value": "45"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"type\": \"restock\",\n  \"quantity\": 25,\n  \"note\": \"Restock mingguan\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{managerToken}}"
+      }
+    },
+    {
+      "_id": "req_046",
+      "colId": "col_burger_07",
+      "containerId": "",
+      "name": "Penyesuaian Stok (-2)",
+      "url": "{{baseUrl}}/manager/menus/{{newMenuId}}/stock",
+      "method": "POST",
+      "sortNum": 460000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.stock",
+          "action": "equal",
+          "value": "43"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"type\": \"adjustment\",\n  \"quantity\": -2,\n  \"note\": \"Koreksi stok rusak\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{managerToken}}"
+      }
+    },
+    {
+      "_id": "req_047",
+      "colId": "col_burger_07",
+      "containerId": "",
+      "name": "Penyesuaian Melebihi Stok (409)",
+      "url": "{{baseUrl}}/manager/menus/{{newMenuId}}/stock",
+      "method": "POST",
+      "sortNum": 470000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "409"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"type\": \"adjustment\",\n  \"quantity\": -9999\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{managerToken}}"
+      }
+    },
+    {
+      "_id": "req_048",
+      "colId": "col_burger_07",
+      "containerId": "",
+      "name": "Daftar Receipt (Manager)",
+      "url": "{{baseUrl}}/manager/receipts",
+      "method": "GET",
+      "sortNum": 480000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{managerToken}}"
+      }
+    },
+    {
+      "_id": "req_049",
+      "colId": "col_burger_07",
+      "containerId": "",
+      "name": "Detail Receipt (Manager)",
+      "url": "{{baseUrl}}/manager/receipts/{{receiptId}}",
+      "method": "GET",
+      "sortNum": 490000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{managerToken}}"
+      }
+    },
+    {
+      "_id": "req_050",
+      "colId": "col_burger_07",
+      "containerId": "",
+      "name": "Hapus Menu Baru (soft delete)",
+      "url": "{{baseUrl}}/manager/menus/{{newMenuId}}",
+      "method": "DELETE",
+      "sortNum": 500000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{managerToken}}"
+      }
+    }
+  ]
+}

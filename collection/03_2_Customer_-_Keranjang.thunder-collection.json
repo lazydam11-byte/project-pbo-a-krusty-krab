@@ -1,0 +1,283 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Burger API - 2. Customer - Keranjang",
+  "collectionId": "col_burger_03",
+  "dateExported": "2026-12-09T20:00:00.000Z",
+  "version": "1.2",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "req_012",
+      "colId": "col_burger_03",
+      "containerId": "",
+      "name": "Lihat Keranjang (kosong)",
+      "url": "{{baseUrl}}/cart",
+      "method": "GET",
+      "sortNum": 120000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.total_quantity",
+          "action": "equal",
+          "value": "0"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    },
+    {
+      "_id": "req_013",
+      "colId": "col_burger_03",
+      "containerId": "",
+      "name": "Tambah Burger (tanpa selada & tomat)",
+      "url": "{{baseUrl}}/cart/items",
+      "method": "POST",
+      "sortNum": 130000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.data.items[0].id",
+          "action": "setto",
+          "value": "{{cartItemId}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"menu_id\": 1,\n  \"quantity\": 2,\n  \"removed_ingredient_ids\": [\n    3,\n    4\n  ]\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    },
+    {
+      "_id": "req_014",
+      "colId": "col_burger_03",
+      "containerId": "",
+      "name": "Tambah Kelp Fries",
+      "url": "{{baseUrl}}/cart/items",
+      "method": "POST",
+      "sortNum": 140000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"menu_id\": 4,\n  \"quantity\": 1\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    },
+    {
+      "_id": "req_015",
+      "colId": "col_burger_03",
+      "containerId": "",
+      "name": "Tambah Coral Bits (untuk dihapus)",
+      "url": "{{baseUrl}}/cart/items",
+      "method": "POST",
+      "sortNum": 150000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.data.items[2].id",
+          "action": "setto",
+          "value": "{{removeItemId}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"menu_id\": 5,\n  \"quantity\": 1\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    },
+    {
+      "_id": "req_016",
+      "colId": "col_burger_03",
+      "containerId": "",
+      "name": "Tambah Item Bahan Wajib Dikurangi (422)",
+      "url": "{{baseUrl}}/cart/items",
+      "method": "POST",
+      "sortNum": 160000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "422"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"menu_id\": 1,\n  \"quantity\": 1,\n  \"removed_ingredient_ids\": [\n    1\n  ]\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    },
+    {
+      "_id": "req_017",
+      "colId": "col_burger_03",
+      "containerId": "",
+      "name": "Ubah Jumlah Item Burger jadi 3",
+      "url": "{{baseUrl}}/cart/items/{{cartItemId}}",
+      "method": "PATCH",
+      "sortNum": 170000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"quantity\": 3\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    },
+    {
+      "_id": "req_018",
+      "colId": "col_burger_03",
+      "containerId": "",
+      "name": "Hapus Item Coral Bits",
+      "url": "{{baseUrl}}/cart/items/{{removeItemId}}",
+      "method": "DELETE",
+      "sortNum": 180000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Burger API - 5. Customer - Receipt",
+  "collectionId": "col_burger_06",
+  "dateExported": "2026-12-09T20:00:00.000Z",
+  "version": "1.2",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "req_037",
+      "colId": "col_burger_06",
+      "containerId": "",
+      "name": "Daftar Receipt Saya",
+      "url": "{{baseUrl}}/receipts",
+      "method": "GET",
+      "sortNum": 370000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    },
+    {
+      "_id": "req_038",
+      "colId": "col_burger_06",
+      "containerId": "",
+      "name": "Receipt Order A",
+      "url": "{{baseUrl}}/orders/{{orderId}}/receipt",
+      "method": "GET",
+      "sortNum": 380000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    },
+    {
+      "_id": "req_039",
+      "colId": "col_burger_06",
+      "containerId": "",
+      "name": "Receipt Order B (404, dibatalkan)",
+      "url": "{{baseUrl}}/orders/{{cancelOrderId}}/receipt",
+      "method": "GET",
+      "sortNum": 390000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    }
+  ]
+}
