@@ -1,0 +1,271 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Burger API - 0. Health Check & Auth",
+  "collectionId": "col_burger_01",
+  "dateExported": "2026-12-09T20:00:00.000Z",
+  "version": "1.2",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "req_001",
+      "colId": "col_burger_01",
+      "containerId": "",
+      "name": "Ping API",
+      "url": "{{baseUrl}}/ping",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.message",
+          "action": "equal",
+          "value": "API is Running!"
+        }
+      ]
+    },
+    {
+      "_id": "req_002",
+      "colId": "col_burger_01",
+      "containerId": "",
+      "name": "Register Customer Baru",
+      "url": "{{baseUrl}}/register",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.data.token",
+          "action": "setto",
+          "value": "{{registerToken}}"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.user.role",
+          "action": "equal",
+          "value": "customer"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Tester Baru\",\n  \"email\": \"{{registerEmail}}\",\n  \"password\": \"password123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "req_003",
+      "colId": "col_burger_01",
+      "containerId": "",
+      "name": "Login Customer",
+      "url": "{{baseUrl}}/login",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.data.token",
+          "action": "setto",
+          "value": "{{customerToken}}"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.user.role",
+          "action": "equal",
+          "value": "customer"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{password}}\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "req_004",
+      "colId": "col_burger_01",
+      "containerId": "",
+      "name": "Login Cashier",
+      "url": "{{baseUrl}}/login",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.data.token",
+          "action": "setto",
+          "value": "{{cashierToken}}"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.user.role",
+          "action": "equal",
+          "value": "cashier"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"{{cashierEmail}}\",\n  \"password\": \"{{password}}\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "req_005",
+      "colId": "col_burger_01",
+      "containerId": "",
+      "name": "Login Manager",
+      "url": "{{baseUrl}}/login",
+      "method": "POST",
+      "sortNum": 50000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.data.token",
+          "action": "setto",
+          "value": "{{managerToken}}"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.user.role",
+          "action": "equal",
+          "value": "manager"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"{{managerEmail}}\",\n  \"password\": \"{{password}}\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "req_006",
+      "colId": "col_burger_01",
+      "containerId": "",
+      "name": "Login Gagal (password salah)",
+      "url": "{{baseUrl}}/login",
+      "method": "POST",
+      "sortNum": 60000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.message",
+          "action": "equal",
+          "value": "Email atau password salah"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"salah-total\"\n}",
+        "form": []
+      }
+    }
+  ]
+}

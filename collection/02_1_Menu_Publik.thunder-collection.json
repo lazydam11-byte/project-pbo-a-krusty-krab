@@ -1,0 +1,146 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Burger API - 1. Menu Publik",
+  "collectionId": "col_burger_02",
+  "dateExported": "2026-12-09T20:00:00.000Z",
+  "version": "1.2",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "req_007",
+      "colId": "col_burger_02",
+      "containerId": "",
+      "name": "Daftar Semua Menu",
+      "url": "{{baseUrl}}/menus",
+      "method": "GET",
+      "sortNum": 70000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "req_008",
+      "colId": "col_burger_02",
+      "containerId": "",
+      "name": "Filter Menu Burger",
+      "url": "{{baseUrl}}/menus?category=burger",
+      "method": "GET",
+      "sortNum": 80000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "req_009",
+      "colId": "col_burger_02",
+      "containerId": "",
+      "name": "Filter Menu Minuman",
+      "url": "{{baseUrl}}/menus?category=beverage",
+      "method": "GET",
+      "sortNum": 90000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "req_010",
+      "colId": "col_burger_02",
+      "containerId": "",
+      "name": "Detail Menu (id 1)",
+      "url": "{{baseUrl}}/menus/1",
+      "method": "GET",
+      "sortNum": 100000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.name",
+          "action": "equal",
+          "value": "Krabby Patty"
+        }
+      ]
+    },
+    {
+      "_id": "req_011",
+      "colId": "col_burger_02",
+      "containerId": "",
+      "name": "Detail Menu Tidak Ada (404)",
+      "url": "{{baseUrl}}/menus/9999",
+      "method": "GET",
+      "sortNum": 110000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        }
+      ]
+    }
+  ]
+}

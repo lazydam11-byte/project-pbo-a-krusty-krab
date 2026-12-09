@@ -1,0 +1,162 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Burger API - 7. Proteksi Role & Logout",
+  "collectionId": "col_burger_08",
+  "dateExported": "2026-12-09T20:00:00.000Z",
+  "version": "1.2",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "req_051",
+      "colId": "col_burger_08",
+      "containerId": "",
+      "name": "Akses Cart Tanpa Token (401)",
+      "url": "{{baseUrl}}/cart",
+      "method": "GET",
+      "sortNum": 510000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        }
+      ]
+    },
+    {
+      "_id": "req_052",
+      "colId": "col_burger_08",
+      "containerId": "",
+      "name": "Customer Akses Endpoint Manager (403)",
+      "url": "{{baseUrl}}/manager/stock",
+      "method": "GET",
+      "sortNum": 520000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{customerToken}}"
+      }
+    },
+    {
+      "_id": "req_053",
+      "colId": "col_burger_08",
+      "containerId": "",
+      "name": "Cashier Akses Endpoint Customer (403)",
+      "url": "{{baseUrl}}/cart",
+      "method": "GET",
+      "sortNum": 530000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{cashierToken}}"
+      }
+    },
+    {
+      "_id": "req_054",
+      "colId": "col_burger_08",
+      "containerId": "",
+      "name": "Manager Akses Endpoint Cashier (403)",
+      "url": "{{baseUrl}}/cashier/orders",
+      "method": "GET",
+      "sortNum": 540000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{managerToken}}"
+      }
+    },
+    {
+      "_id": "req_055",
+      "colId": "col_burger_08",
+      "containerId": "",
+      "name": "Logout (token hasil Register)",
+      "url": "{{baseUrl}}/logout",
+      "method": "POST",
+      "sortNum": 550000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.message",
+          "action": "equal",
+          "value": "Logout berhasil"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{registerToken}}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,429 @@
+@startuml class-diagram
+' Class Diagram - Sistem Pemesanan Restoran Burger (Krusty Krab)
+' Sumber: app/*
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam packageStyle rectangle
+skinparam class {
+  BackgroundColor #FFFDF5
+  BorderColor #8A5A00
+}
+left to right direction
+
+package "Enums (berperilaku)" #F4F9FF {
+  enum OrderStatus <<enum>> {
+    PENDING
+    PAID
+    CONFIRMED
+    COMPLETED
+    CANCELLED
+    +label() : string
+    +allowedTransitions() : array
+    +canTransitionTo(next) : bool
+  }
+  enum PaymentMethod <<enum>> {
+    QRIS
+    TRANSFER
+    +label() : string
+    +requiresProvider() : bool
+  }
+  enum TransferProvider <<enum>> {
+    GOPAY
+    DANA
+    SHOPEEPAY
+    +label() : string
+  }
+  enum MenuCategory <<enum>> {
+    BURGER
+    BEVERAGE
+    SIDEDISH
+    +label() : string
+    +isCustomizable() : bool
+  }
+  enum StockMovementType <<enum>> {
+    RESTOCK
+    ADJUSTMENT
+    SALE
+    RETURN
+    +signedQuantity(quantity) : int
+  }
+  enum UserRole <<enum>> {
+    CUSTOMER
+    CASHIER
+    MANAGER
+    +isStaff() : bool
+    +canManageMenu() : bool
+    +canConfirmOrder() : bool
+  }
+}
+
+package "Contracts (Interface)" #F6FFF4 {
+  interface PaymentStrategyInterface {
+    +method() : PaymentMethod
+    +process(order, provider) : Payment
+  }
+  interface MenuRepositoryInterface {
+    +all(category) : Collection
+    +find(id) : Menu
+    +create(data) : Menu
+    +update(menu, data) : Menu
+    +delete(menu) : void
+    +updateStock(menu, stock) : void
+    +syncIngredients(menu, ingredients) : void
+  }
+  interface CartRepositoryInterface {
+    +findActiveByUser(userId) : Cart
+    +findItem(cart, itemId) : CartItem
+    +findMatchingItem(cart, menuId, removedIds) : CartItem
+    +addItem(cart, data) : CartItem
+    +updateItemQuantity(item, qty) : CartItem
+    +removeItem(item) : void
+    +markCheckedOut(cart) : void
+  }
+  interface OrderRepositoryInterface {
+    +create(data, items) : Order
+    +find(id) : Order
+    +findForCustomer(orderId, userId) : Order
+    +allByCustomer(userId) : Collection
+    +allByStatus(status) : Collection
+    +updateStatus(order, status, extra) : Order
+    +savePayment(order, payment) : Payment
+  }
+  interface ReceiptRepositoryInterface {
+    +create(data) : Receipt
+    +find(id) : Receipt
+    +findByOrder(orderId) : Receipt
+    +all() : Collection
+    +allByCustomer(userId) : Collection
+  }
+  interface StockMovementRepositoryInterface {
+    +record(data) : StockMovement
+    +all(menuId) : Collection
+  }
+}
+
+package "Payments (Strategy)" #FFF8F0 {
+  class QrisPayment {
+    +method() : PaymentMethod
+    +process(order, provider) : Payment
+  }
+  class TransferPayment {
+    +method() : PaymentMethod
+    +process(order, provider) : Payment
+  }
+  class PaymentStrategyResolver {
+    -strategies : iterable
+    +resolve(method) : PaymentStrategyInterface
+  }
+}
+
+package "Exceptions (Custom)" #FFF4F4 {
+  abstract class KrustyKrabException {
+    #status : int = 422
+    #context : array
+    +getContext() : array
+    +render() : JsonResponse
+  }
+  class EmptyCartException {
+    -cartId : int
+    +getCartId() : int
+  }
+  class InsufficientStockException {
+    -menuName : string
+    -requested : int
+    -available : int
+    +getMenuName() : string
+    +getRequested() : int
+    +getAvailable() : int
+  }
+  class InvalidIngredientRemovalException {
+    -menuName : string
+    -ingredientName : string
+  }
+  class InvalidOrderTransitionException {
+    -from : OrderStatus
+    -to : OrderStatus
+    +getFrom() : OrderStatus
+    +getTo() : OrderStatus
+  }
+  class InvalidQuantityException {
+    -quantity : int
+    +getQuantity() : int
+  }
+  class MenuUnavailableException {
+    -menuId : int
+    -menuName : string
+  }
+  class PaymentProviderRequiredException {
+    -method : PaymentMethod
+    +getMethod() : PaymentMethod
+  }
+  class ReceiptNotAvailableException {
+    -orderId : int
+    -orderStatus : OrderStatus
+  }
+}
+
+package "Models (Eloquent)" #FFFFF0 {
+  class User {
+    +name : string
+    +email : string
+    +password : string
+    +role : UserRole
+    +carts() : HasMany
+  }
+  class Menu {
+    +name : string
+    +description : string
+    +price : decimal
+    +category : MenuCategory
+    +stock : int
+    +is_available : bool
+    +ingredients() : BelongsToMany
+  }
+  class Ingredient {
+    +name : string
+  }
+  class Cart {
+    +status : string
+    +user() : BelongsTo
+    +items() : HasMany
+  }
+  class CartItem {
+    +quantity : int
+    +unit_price : decimal
+    +cart() : BelongsTo
+    +menu() : BelongsTo
+    +removedIngredients() : BelongsToMany
+  }
+  class Order {
+    +order_number : string
+    +status : OrderStatus
+    +total : decimal
+    +confirmed_at : datetime
+    +customer() : BelongsTo
+    +cashier() : BelongsTo
+    +items() : HasMany
+    +payment() : HasOne
+    +receipt() : HasOne
+  }
+  class OrderItem {
+    +menu_name : string
+    +unit_price : decimal
+    +quantity : int
+    +removed_ingredients : array
+  }
+  class Payment {
+    +method : PaymentMethod
+    +transfer_provider : TransferProvider
+    +amount : decimal
+    +status : string
+    +reference_code : string
+    +paid_at : datetime
+  }
+  class Receipt {
+    +receipt_number : string
+    +total : decimal
+    +issued_at : datetime
+  }
+  class StockMovement {
+    +type : StockMovementType
+    +quantity : int
+    +stock_after : int
+    +note : string
+  }
+}
+
+package "Repositories" #F4FFFB {
+  abstract class BaseRepository {
+    #model : Model
+    +findOrFail(id) : Model
+  }
+  class EloquentMenuRepository
+  class EloquentCartRepository
+  class EloquentOrderRepository
+  class EloquentReceiptRepository
+  class EloquentStockMovementRepository
+}
+
+package "Services (Business Logic)" #F8F4FF {
+  class MenuService {
+    -menus : MenuRepositoryInterface
+    +list(category) : Collection
+    +find(id) : Menu
+    +create(data) : Menu
+    +update(id, data) : Menu
+    +remove(id) : void
+  }
+  class CartService {
+    -carts : CartRepositoryInterface
+    -menus : MenuRepositoryInterface
+    -calculator : PriceCalculator
+    +addItem(userId, menuId, qty, removedIds) : CartItem
+    +updateQuantity(userId, itemId, qty) : CartItem
+    +removeItem(userId, itemId) : void
+    +summary(userId) : array
+  }
+  class OrderService {
+    -orders : OrderRepositoryInterface
+    -carts : CartRepositoryInterface
+    -stock : StockServices
+    -calculator : PriceCalculator
+    -receipts : ReceiptService
+    +checkout(userId) : Order
+    +cancel(userId, orderId) : Order
+    +confirm(orderId, cashierId) : Order
+    +complete(orderId) : Order
+    +listForCustomer(userId) : Collection
+    +listByStatus(status) : Collection
+  }
+  class PaymentService {
+    -orders : OrderRepositoryInterface
+    -resolver : PaymentStrategyResolver
+    +pay(userId, orderId, method, provider) : Payment
+  }
+  class StockServices {
+    -menus : MenuRepositoryInterface
+    -movements : StockMovementRepositoryInterface
+    +deduct(menu, qty, userId, note) : void
+    +restore(menu, qty, userId, note) : void
+    +adjust(menuId, type, qty, userId, note) : Menu
+    +history(menuId) : Collection
+  }
+  class ReceiptService {
+    -receipts : ReceiptRepositoryInterface
+    -orders : OrderRepositoryInterface
+    +issue(order) : Receipt
+    +forCustomerOrder(userId, orderId) : Receipt
+    +forCustomer(userId) : Collection
+    +all() : Collection
+    +find(id) : Receipt
+  }
+  class PriceCalculator {
+    +lineTotal(unitPrice, qty) : float
+    +subtotal(items) : float
+  }
+}
+
+package "Controllers & Middleware" #F9F9F9 {
+  abstract class Controller
+  class AuthController
+  class MenuController
+  class CartController
+  class OrderController
+  class PaymentController
+  class ReceiptController
+  class CashierOrderController
+  class CashierReceiptController
+  class ManagerReceiptController
+  class ManagerMenuController
+  class ManagerStockController
+  class RoleMiddleware {
+    +handle(request, next, roles) : Response
+  }
+}
+
+' ===== Inheritance =====
+KrustyKrabException <|-- EmptyCartException
+KrustyKrabException <|-- InsufficientStockException
+KrustyKrabException <|-- InvalidIngredientRemovalException
+KrustyKrabException <|-- InvalidOrderTransitionException
+KrustyKrabException <|-- InvalidQuantityException
+KrustyKrabException <|-- MenuUnavailableException
+KrustyKrabException <|-- PaymentProviderRequiredException
+KrustyKrabException <|-- ReceiptNotAvailableException
+
+BaseRepository <|-- EloquentMenuRepository
+BaseRepository <|-- EloquentCartRepository
+BaseRepository <|-- EloquentOrderRepository
+BaseRepository <|-- EloquentReceiptRepository
+BaseRepository <|-- EloquentStockMovementRepository
+
+Controller <|-- AuthController
+Controller <|-- MenuController
+Controller <|-- CartController
+Controller <|-- OrderController
+Controller <|-- PaymentController
+Controller <|-- ReceiptController
+Controller <|-- CashierOrderController
+Controller <|-- CashierReceiptController
+Controller <|-- ManagerMenuController
+Controller <|-- ManagerStockController
+CashierReceiptController <|-- ManagerReceiptController
+
+' ===== Realization (interface) =====
+PaymentStrategyInterface <|.. QrisPayment
+PaymentStrategyInterface <|.. TransferPayment
+MenuRepositoryInterface <|.. EloquentMenuRepository
+CartRepositoryInterface <|.. EloquentCartRepository
+OrderRepositoryInterface <|.. EloquentOrderRepository
+ReceiptRepositoryInterface <|.. EloquentReceiptRepository
+StockMovementRepositoryInterface <|.. EloquentStockMovementRepository
+
+' ===== Composition (lifecycle bergantung pada induk) =====
+Order *-- "1..*" OrderItem
+Order *-- "0..1" Payment
+Order *-- "0..1" Receipt
+Cart *-- "0..*" CartItem
+PaymentStrategyResolver *-- "2" PaymentStrategyInterface
+
+' ===== Association / Aggregation =====
+Menu o-- "0..*" Ingredient
+CartItem o-- "0..*" Ingredient : removed
+User "1" -- "0..*" Cart
+User "1" -- "0..*" Order : customer
+User "0..1" -- "0..*" Order : kasir
+Menu "1" -- "0..*" StockMovement
+User "1" -- "0..*" StockMovement
+Menu "1" -- "0..*" CartItem
+Menu "1" -- "0..*" OrderItem
+
+' ===== Dependency Injection (constructor) =====
+MenuService ..> MenuRepositoryInterface
+CartService ..> CartRepositoryInterface
+CartService ..> MenuRepositoryInterface
+CartService ..> PriceCalculator
+OrderService ..> OrderRepositoryInterface
+OrderService ..> CartRepositoryInterface
+OrderService ..> StockServices
+OrderService ..> PriceCalculator
+OrderService ..> ReceiptService
+PaymentService ..> OrderRepositoryInterface
+PaymentService ..> PaymentStrategyResolver
+StockServices ..> MenuRepositoryInterface
+StockServices ..> StockMovementRepositoryInterface
+ReceiptService ..> ReceiptRepositoryInterface
+ReceiptService ..> OrderRepositoryInterface
+
+AuthController ..> User
+MenuController ..> MenuService
+ManagerMenuController ..> MenuService
+ManagerStockController ..> MenuService
+ManagerStockController ..> StockServices
+CartController ..> CartService
+OrderController ..> OrderService
+CashierOrderController ..> OrderService
+PaymentController ..> PaymentService
+PaymentController ..> OrderService
+ReceiptController ..> ReceiptService
+CashierReceiptController ..> ReceiptService
+RoleMiddleware ..> UserRole
+
+' ===== Penggunaan enum & exception =====
+Order ..> OrderStatus
+Payment ..> PaymentMethod
+Payment ..> TransferProvider
+Menu ..> MenuCategory
+StockMovement ..> StockMovementType
+User ..> UserRole
+TransferPayment ..> PaymentProviderRequiredException
+CartService ..> InvalidQuantityException
+CartService ..> MenuUnavailableException
+CartService ..> InvalidIngredientRemovalException
+OrderService ..> EmptyCartException
+OrderService ..> InvalidOrderTransitionException
+StockServices ..> InsufficientStockException
+ReceiptService ..> ReceiptNotAvailableException
+
+@enduml

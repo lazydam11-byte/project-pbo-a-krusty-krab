@@ -1,0 +1,244 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Burger API - 4. Cashier - Konfirmasi Order",
+  "collectionId": "col_burger_05",
+  "dateExported": "2026-12-09T20:00:00.000Z",
+  "version": "1.2",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "req_030",
+      "colId": "col_burger_05",
+      "containerId": "",
+      "name": "Daftar Order Status Paid",
+      "url": "{{baseUrl}}/cashier/orders?status=paid",
+      "method": "GET",
+      "sortNum": 300000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{cashierToken}}"
+      }
+    },
+    {
+      "_id": "req_031",
+      "colId": "col_burger_05",
+      "containerId": "",
+      "name": "Detail Order A",
+      "url": "{{baseUrl}}/cashier/orders/{{orderId}}",
+      "method": "GET",
+      "sortNum": 310000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.status",
+          "action": "equal",
+          "value": "paid"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{cashierToken}}"
+      }
+    },
+    {
+      "_id": "req_032",
+      "colId": "col_burger_05",
+      "containerId": "",
+      "name": "Complete Sebelum Confirm (409)",
+      "url": "{{baseUrl}}/cashier/orders/{{orderId}}/complete",
+      "method": "POST",
+      "sortNum": 320000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "409"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{cashierToken}}"
+      }
+    },
+    {
+      "_id": "req_033",
+      "colId": "col_burger_05",
+      "containerId": "",
+      "name": "Confirm Order A",
+      "url": "{{baseUrl}}/cashier/orders/{{orderId}}/confirm",
+      "method": "POST",
+      "sortNum": 330000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.status",
+          "action": "equal",
+          "value": "confirmed"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{cashierToken}}"
+      }
+    },
+    {
+      "_id": "req_034",
+      "colId": "col_burger_05",
+      "containerId": "",
+      "name": "Complete Order A",
+      "url": "{{baseUrl}}/cashier/orders/{{orderId}}/complete",
+      "method": "POST",
+      "sortNum": 340000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.status",
+          "action": "equal",
+          "value": "completed"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{cashierToken}}"
+      }
+    },
+    {
+      "_id": "req_035",
+      "colId": "col_burger_05",
+      "containerId": "",
+      "name": "Daftar Semua Receipt",
+      "url": "{{baseUrl}}/cashier/receipts",
+      "method": "GET",
+      "sortNum": 350000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.data[0].id",
+          "action": "setto",
+          "value": "{{receiptId}}"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{cashierToken}}"
+      }
+    },
+    {
+      "_id": "req_036",
+      "colId": "col_burger_05",
+      "containerId": "",
+      "name": "Detail Receipt",
+      "url": "{{baseUrl}}/cashier/receipts/{{receiptId}}",
+      "method": "GET",
+      "sortNum": 360000,
+      "created": "2026-12-09T20:00:00.000Z",
+      "modified": "2026-12-09T20:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{cashierToken}}"
+      }
+    }
+  ]
+}
