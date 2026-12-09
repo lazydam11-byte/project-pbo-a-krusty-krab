@@ -71,4 +71,9 @@ class EloquentCartRepository extends BaseRepository implements CartRepositoryInt
     {
         $item->delete();
     }
+
+    public function markCheckedOut(Cart $cart): void
+    {
+        $cart->update(['status' => Cart::STATUS_CHECKED_OUT]);
+    }
 }
