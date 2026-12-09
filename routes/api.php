@@ -50,4 +50,16 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/receipts', [CashierReceiptController::class, 'index']);
         Route::get('/receipts/{id}', [CashierReceiptController::class, 'show'])->whereNumber('id');
     });
+    
+    //manager
+    Route::middleware('role:manager')->prefix('manager')->group(function () {
+        Route::get('/stock', [ManagerStockController::class, 'index']);
+        Route::get('/stock-movements', [ManagerStockController::class, 'movements']);
+        Route::post('/menus', [ManagerMenuController::class, 'store']);
+        Route::put('/menus/{id}', [ManagerMenuController::class, 'update'])->whereNumber('id');
+        Route::delete('/menus/{id}', [ManagerMenuController::class, 'destroy'])->whereNumber('id');
+        Route::post('/menus/{id}/stock', [ManagerStockController::class, 'adjust'])->whereNumber('id');
+        Route::get('/receipts', [ManagerReceiptController::class, 'index']);
+        Route::get('/receipts/{id}', [ManagerReceiptController::class, 'show'])->whereNumber('id');
+    });
 });
