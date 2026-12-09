@@ -19,4 +19,6 @@ interface MenuRepositoryInterface
     public function delete(Menu $menu): void;
 
     public function updateStock(Menu $menu, int $stock): void;
+
+    public function syncIngredients(Menu $menu, array $ingredients): void;
 }

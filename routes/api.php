@@ -3,6 +3,9 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\ManagerMenuController;
+use App\Http\Controllers\ManagerReceiptController;
+use App\Http\Controllers\ManagerStockController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/ping', fn() => response()->json(['message' => 'API is Running!']));

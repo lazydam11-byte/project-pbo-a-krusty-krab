@@ -49,4 +49,9 @@ class EloquentMenuRepository extends BaseRepository implements MenuRepositoryInt
     {
         $menu->update(['stock' => $stock]);
     }
+
+    public function syncIngredients(Menu $menu, array $ingredients): void
+    {
+        $menu->ingredients()->sync($ingredients);
+    }
 }
